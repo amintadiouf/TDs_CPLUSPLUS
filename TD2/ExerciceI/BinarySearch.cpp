@@ -1,0 +1,31 @@
+#include "BinarySearch.hpp"
+
+//q5-3
+int BinarySearch::search(const vector<int>& elements, int target)
+{
+    numberComparisons = 0;
+    int gauche = 0;
+    int droite = (int)elements.size() - 1;
+
+    while (gauche <= droite)
+    {
+        int milieu = gauche + (droite - gauche) / 2;
+        numberComparisons++;
+
+        if (elements[milieu] == target)
+        {
+            return milieu;
+        }
+        numberComparisons++;
+        if (elements[milieu] < target)
+        {
+            gauche = milieu + 1;
+        }
+        else
+        {
+            droite = milieu - 1;
+        }
+    }
+
+    return -1;
+}
